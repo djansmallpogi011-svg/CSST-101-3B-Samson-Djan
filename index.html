@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Advanced Presentation & Reasoning</title>
+  <meta name="description" content="Concise guide for Advanced Presentation and Reasoning: definitions, key lessons, frameworks, and examples." />
+  <style>
+    :root {
+      --bg: #0f172a;         /* slate-900 */
+      --panel: #111827;      /* gray-900 */
+      --muted: #94a3b8;      /* slate-400 */
+      --text: #e5e7eb;       /* gray-200 */
+      --accent: #22d3ee;     /* cyan-400 */
+      --accent-2: #a78bfa;   /* violet-400 */
+      --ok: #34d399;         /* emerald-400 */
+      --warn: #fbbf24;       /* amber-400 */
+      --bad: #f87171;        /* red-400 */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(135deg,#0b1224 0%,#0f172a 60%,#101827 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;line-height:1.6}
+    a{color:var(--accent)}
+    header.hero{
+      position:relative;
+      padding:64px 24px 40px;
+      text-align:center;
+      overflow:hidden;
+    }
+    .halo{
+      position:absolute; inset:-30% -10% auto -10%;
+      height:60vh; min-height:420px;
+      background: radial-gradient(600px 280px at 50% 30%, rgba(34,211,238,.25), transparent 60%),
+                  radial-gradient(600px 280px at 50% 30%, rgba(167,139,250,.18), transparent 62%);
+      filter: blur(24px);
+      pointer-events:none;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    .title{font-size:clamp(28px,4.5vw,54px);letter-spacing:.2px;margin:0 0 10px;font-weight:800}
+    .subtitle{color:var(--muted);font-size:clamp(14px,2.2vw,18px);margin:0 auto 22px;max-width:800px}
+    .badge{display:inline-block;padding:8px 12px;border-radius:999px;background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.35);color:#e9d5ff;font-weight:600;font-size:12px;letter-spacing:.4px;margin:0 6px 6px 0}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .card{
+      grid-column:span 12;
+      background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.0));
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+      backdrop-filter:saturate(140%) blur(6px);
+    }
+    @media(min-width:880px){
+      .span-4{grid-column:span 4}
+      .span-6{grid-column:span 6}
+      .span-8{grid-column:span 8}
+      .span-12{grid-column:span 12}
+    }
+    h2{margin:6px 0 12px;font-size:clamp(20px,2.5vw,28px)}
+    h3{margin:8px 0 6px;font-size:clamp(16px,2.2vw,20px)}
+    ul{margin:10px 0 0 18px}
+    .kicker{font-weight:700;color:var(--accent-2);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+    .toc a{display:block;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);margin:10px 0;text-decoration:none}
+    .toc a:hover{background:rgba(255,255,255,.05)}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.1)}
+    .check{width:10px;height:10px;border-radius:50%;background:var(--ok);display:inline-block}
+    .warn{background:var(--warn)}
+    .bad{background:var(--bad)}
+    code,kbd{background:rgba(255,255,255,.07);padding:.2em .45em;border-radius:8px;border:1px solid rgba(255,255,255,.08)}
+    footer{color:var(--muted);text-align:center;padding:30px 0 60px}
+    .small{font-size:13px;color:var(--muted)}
+    .callout{border-left:4px solid var(--accent);padding:10px 14px;background:rgba(34,211,238,.08);border-radius:10px;margin:10px 0}
+    .flex{display:flex;flex-wrap:wrap;gap:8px}
+    .divider{height:1px;background:rgba(255,255,255,.08);margin:12px 0}
+    .kbd{font-weight:700}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;}
+    .list-tight li{margin:.2rem 0}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="container">
+      <div class="badge">CSST101</div>
+      <div class="badge">Advanced Presentation & Reasoning</div>
+      <h1 class="title">Advanced Presentation & Reasoning</h1>
+      <p class="subtitle">A concise, classroom‑ready mini site with definitions, highlighted lessons, practical frameworks, and quick examples you can present or publish on GitHub Pages.</p>
+      <div class="flex" aria-label="quick highlights">
+        <span class="pill"><span class="check"></span>Clarity</span>
+        <span class="pill"><span class="check"></span>Logic</span>
+        <span class="pill"><span class="check warn"></span>Audience-first</span>
+        <span class="pill"><span class="check bad"></span>Fallacy-aware</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <aside class="card span-4 toc" id="toc">
+        <div class="kicker">Contents</div>
+        <a href="#definitions">Key Definitions</a>
+        <a href="#lessons">Highlighted Lessons</a>
+        <a href="#frameworks">Reasoning Frameworks</a>
+        <a href="#presentation">Presentation Techniques</a>
+        <a href="#examples">Mini Examples</a>
+        <a href="#rubric">Quick Assessment Rubric</a>
+      </aside>
+
+      <article class="card span-8" id="definitions">
+        <div class="kicker">Start here</div>
+        <h2>Key Definitions</h2>
+        <ul class="list-tight">
+          <li><strong>Argument</strong> — A set of claims where <em>premises</em> support a <em>conclusion</em>.</li>
+          <li><strong>Valid vs. Sound</strong> — Valid: the conclusion follows if premises are true. Sound: valid <em>and</em> premises are actually true.</li>
+          <li><strong>Inductive Reasoning</strong> — From specific observations to a general conclusion; yields probability, not certainty.</li>
+          <li><strong>Deductive Reasoning</strong> — From general rules to specific conclusions; aims at certainty if valid.</li>
+          <li><strong>Abductive Reasoning</strong> — Inference to the best explanation among competing hypotheses.</li>
+          <li><strong>Rhetoric</strong> — The art of persuasive communication (ethos, pathos, logos).</li>
+          <li><strong>Cognitive Bias</strong> — Systematic patterns of deviation from rational judgement (e.g., confirmation bias, anchoring).</li>
+          <li><strong>Fallacy</strong> — A flaw in reasoning that weakens an argument (e.g., strawman, ad hominem, false dilemma).</li>
+        </ul>
+        <div class="callout small"><strong>Tip:</strong> Ask: “What is being claimed? On what evidence? Does the conclusion strictly follow?”</div>
+      </article>
+    </section>
+
+    <section class="grid" id="lessons">
+      <article class="card span-12">
+        <div class="kicker">Core takeaways</div>
+        <h2>Highlighted Lessons</h2>
+        <div class="grid">
+          <div class="card span-6">
+            <h3>1) Structure drives clarity</h3>
+            <ul>
+              <li>Open with a <strong>clear thesis</strong> and preview your main points.</li>
+              <li>Use <strong>signposting</strong> (“First… Next… Finally…”) and <strong>chunking</strong> (3–5 points max).</li>
+              <li>Close with a <strong>summary</strong> and a <strong>call to action</strong>.</li>
+            </ul>
+          </div>
+          <div class="card span-6">
+            <h3>2) Evidence strengthens claims</h3>
+            <ul>
+              <li>Prefer <strong>reliable sources</strong>, triangulate data, cite concisely.</li>
+              <li>Match <strong>evidence type</strong> to claim: data for trends, examples for concepts, expert views for context.</li>
+              <li>Distinguish <em>correlation</em> vs. <em>causation</em>.</li>
+            </ul>
+          </div>
+          <div class="card span-6">
+            <h3>3) Audience-first design</h3>
+            <ul>
+              <li>Define audience needs, prior knowledge, and constraints.</li>
+              <li>Keep slides simple: <strong>one idea per slide</strong>, big type, high contrast.</li>
+              <li>Tell a story: problem → stakes → solution → next steps.</li>
+            </ul>
+          </div>
+          <div class="card span-6">
+            <h3>4) Fallacy & bias hygiene</h3>
+            <ul>
+              <li>Scan drafts for common fallacies and cognitive biases.</li>
+              <li>Steelman opponents: present the <em>best</em> version of opposing views.</li>
+              <li>Use <strong>counter‑evidence</strong> to stress‑test your claim.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid" id="frameworks">
+      <article class="card span-12">
+        <div class="kicker">Toolbox</div>
+        <h2>Reasoning Frameworks</h2>
+        <div class="grid">
+          <div class="card span-6">
+            <h3>Toulmin Model</h3>
+            <ul>
+              <li><strong>Claim</strong> → what you assert</li>
+              <li><strong>Data</strong> → evidence supporting the claim</li>
+              <li><strong>Warrant</strong> → why the data supports the claim</li>
+              <li><strong>Backing</strong> → support for the warrant</li>
+              <li><strong>Qualifier</strong> → limits (e.g., “likely”, “in most cases”)</li>
+              <li><strong>Rebuttal</strong> → counter‑arguments & responses</li>
+            </ul>
+          </div>
+          <div class="card span-6">
+            <h3>PEEL / PREP for paragraphs</h3>
+            <ul>
+              <li><strong>Point</strong> → state the idea</li>
+              <li><strong>Reason</strong> / <strong>Explanation</strong></li>
+              <li><strong>Evidence</strong> / <strong>Example</strong></li>
+              <li><strong>Link</strong> → tie back to thesis</li>
+            </ul>
+          </div>
+          <div class="card span-6">
+            <h3>MECE for outlines</h3>
+            <ul>
+              <li><strong>Mutually Exclusive, Collectively Exhaustive</strong> buckets to avoid overlap and gaps.</li>
+              <li>Good for structuring slide decks and reports.</li>
+            </ul>
+          </div>
+          <div class="card span-6">
+            <h3>Decision Matrix (scoring)</h3>
+            <ul>
+              <li>List options × criteria, assign weights, compute a score.</li>
+              <li>Show your reasoning transparently on a slide or appendix.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid" id="presentation">
+      <article class="card span-12">
+        <div class="kicker">Delivery</div>
+        <h2>Presentation Techniques</h2>
+        <ul>
+          <li><strong>Open strong:</strong> hook → context → promise (“By the end, you’ll know…”).</li>
+          <li><strong>Design for glanceability:</strong> 6–8 lines max per slide; avoid walls of text.</li>
+          <li><strong>Visuals:</strong> diagrams > dense tables; annotate key numbers.</li>
+          <li><strong>Voice & pace:</strong> vary emphasis; pause after key insights.</li>
+          <li><strong>Q&A:</strong> repeat the question; bridge to your key message; admit unknowns.</li>
+          <li><strong>Rehearse:</strong> time your talk; record and review for filler words.</li>
+        </ul>
+        <div class="divider"></div>
+        <div class="small">Shortcut keys during slides: <kbd class="kbd">B</kbd> to black out, <kbd class="kbd">W</kbd> to white out, <kbd class="kbd">.</kbd> next, <kbd class="kbd">,</kbd> previous.</div>
+      </article>
+    </section>
+
+    <section class="grid" id="examples">
+      <article class="card span-12">
+        <div class="kicker">Apply it</div>
+        <h2>Mini Examples</h2>
+        <h3>Deductive</h3>
+        <p class="mono">All valid contracts require consent. This agreement lacks consent. → Therefore, it is invalid.</p>
+        <h3>Inductive</h3>
+        <p class="mono">Five semesters of data show attendance improves 12% with reminder texts. → Likely true next term.</p>
+        <h3>Abductive</h3>
+        <p class="mono">System crash after update; similar cases cite driver conflict. → Best explanation: GPU driver issue.</p>
+      </article>
+    </section>
+
+    <section class="grid" id="rubric">
+      <article class="card span-12">
+        <div class="kicker">Evaluate</div>
+        <h2>Quick Assessment Rubric</h2>
+        <ul>
+          <li><strong>Clarity (25%)</strong> — thesis, signposting, logical flow.</li>
+          <li><strong>Evidence (25%)</strong> — credible sources, correct use of data.</li>
+          <li><strong>Reasoning (25%)</strong> — validity, handling counter‑arguments, fallacy‑free.</li>
+          <li><strong>Delivery & Design (25%)</strong> — engagement, visuals, timing, Q&A.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="divider"></div>
+    <p class="small">© 2025 Advanced Presentation & Reasoning · Prepared for CSST101</p>
+  </footer>
+
+  <script>
+    // Smooth scroll for TOC
+    document.querySelectorAll('.toc a').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  </script>
+</body>
+</html>
